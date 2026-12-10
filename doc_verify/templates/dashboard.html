@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h2>{{ 'All Documents' if user.role == 'admin' else 'My Issued Documents' }}</h2>
+  {% if docs %}
+  <table>
+    <tr><th>ID</th><th>Title</th><th>Holder</th><th>Type</th><th>Issued</th><th>Status</th></tr>
+    {% for d in docs %}
+    <tr>
+      <td><a href="{{ url_for('document', verify_id=d.verify_id) }}"><code>{{ d.verify_id }}</code></a></td>
+      <td>{{ d.title }}</td><td>{{ d.holder_name }}</td><td>{{ d.doc_type }}</td>
+      <td>{{ d.issued_at }}</td><td><span class="badge {{ d.status }}">{{ d.status }}</span></td>
+    </tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">No documents yet.{% if user.role == 'issuer' %} <a href="{{ url_for('issue') }}">Issue your first one.</a>{% endif %}</p>{% endif %}
+</div>
+{% endblock %}

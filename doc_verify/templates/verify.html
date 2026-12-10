@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h2>Verify a Document</h2>
+  <p class="muted">Enter the Verification ID, upload the document, or both (best — detects tampering).</p>
+  <form method="post" enctype="multipart/form-data">
+    <label>Verification ID</label><input name="verify_id" placeholder="e.g. 3F9A1C0B7D22" value="{{ request.form.get('verify_id','') }}">
+    <label>Document file</label><input type="file" name="file">
+    <button>Verify</button>
+  </form>
+</div>
+{% if result %}
+<div class="card result {{ result.status }}">
+  <h2>
+    {% if result.status == 'valid' %}✅ Valid
+    {% elif result.status == 'revoked' %}⛔ Revoked
+    {% elif result.status == 'tampered' %}⚠️ Tampered
+    {% else %}❌ Not found{% endif %}
+  </h2>
+  <p>{{ result.message }}</p>
+  {% if result.doc %}
+  <dl>
+    <dt>Title</dt><dd>{{ result.doc.title }}</dd>
+    <dt>Holder</dt><dd>{{ result.doc.holder_name }}</dd>
+    <dt>Issued by</dt><dd>{{ result.doc.organization }}</dd>
+    <dt>Issued at</dt><dd>{{ result.doc.issued_at }}</dd>
+    <dt>Registered hash</dt><dd><span class="hash">{{ result.doc.sha256 }}</span></dd>
+    {% if result.uploaded_hash %}<dt>Uploaded hash</dt><dd><span class="hash">{{ result.uploaded_hash }}</span></dd>{% endif %}
+  </dl>
+  {% elif result.uploaded_hash %}
+  <p>Uploaded file hash: <span class="hash">{{ result.uploaded_hash }}</span></p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

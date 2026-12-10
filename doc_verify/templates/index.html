@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<div class="card hero">
+  <h1>Digital Document Verification System</h1>
+  <p class="muted">Check whether a certificate or document is genuine, unmodified and still valid — in seconds.</p>
+  <a class="btn" href="{{ url_for('verify') }}">Verify a Document</a>
+  <a class="btn secondary" href="{{ url_for('register') }}">Become an Issuer</a>
+</div>
+<div class="card stats">
+  <div class="stat"><b>{{ stats.documents }}</b>Documents registered</div>
+  <div class="stat"><b>{{ stats.issuers }}</b>Approved issuers</div>
+  <div class="stat"><b>{{ stats.checks }}</b>Verifications done</div>
+</div>
+<div class="card">
+  <h2>How it works</h2>
+  <ol>
+    <li>An approved issuer (college, company, authority) uploads a document.</li>
+    <li>The system computes its <b>SHA-256 fingerprint</b> and stores it in a <b>hash-chained ledger</b> with a unique Verification ID.</li>
+    <li>Anyone can verify by entering the ID, uploading the file, or opening the public link / QR code.</li>
+    <li>If even one byte of the file changed, verification fails and is flagged as <b>tampered</b>.</li>
+  </ol>
+</div>
+{% endblock %}

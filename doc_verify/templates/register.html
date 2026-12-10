@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="card" style="max-width:480px;margin:auto">
+  <h2>Issuer Sign-up</h2>
+  <p class="muted">Issuer accounts need admin approval before they can register documents.</p>
+  <form method="post">
+    <label>Username</label><input name="username" required minlength="3">
+    <label>Organization</label><input name="organization" placeholder="e.g. RK University" required>
+    <label>Password</label><input name="password" type="password" required minlength="6">
+    <button>Register</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h2>{{ doc.title }} <span class="badge {{ doc.status }}">{{ doc.status }}</span></h2>
+  <dl>
+    <dt>Verification ID</dt><dd><code>{{ doc.verify_id }}</code></dd>
+    <dt>Holder</dt><dd>{{ doc.holder_name }}</dd>
+    <dt>Type</dt><dd>{{ doc.doc_type }}</dd>
+    <dt>Issued by</dt><dd>{{ doc.organization }}</dd>
+    <dt>Issued at</dt><dd>{{ doc.issued_at }}</dd>
+    <dt>SHA-256</dt><dd><span class="hash">{{ doc.sha256 }}</span></dd>
+    <dt>Ledger hash</dt><dd><span class="hash">{{ doc.record_hash }}</span></dd>
+  </dl>
+  {% if public %}
+    <p class="muted">To confirm a file is unaltered, <a href="{{ url_for('verify') }}">upload it here</a> with this ID.</p>
+  {% else %}
+    <div class="grid2" style="margin-top:1rem">
+      <div>
+        <p><b>Public verification link</b><br><code>{{ link }}</code></p>
+        <a class="btn secondary" href="{{ url_for('download', verify_id=doc.verify_id) }}">Download original</a>
+        <form class="inline" method="post" action="{{ url_for('toggle', verify_id=doc.verify_id) }}">
+          <button class="{{ 'danger' if doc.status == 'valid' else 'ok' }}"
+                  onclick="return confirm('Change status of this document?')">
+            {{ 'Revoke' if doc.status == 'valid' else 'Re-activate' }}</button>
+        </form>
+      </div>
+      <div>{% if qr %}<img src="{{ qr }}" alt="QR code" width="170">
+        {% else %}<p class="muted">Install <code>qrcode[pil]</code> to show a QR code here.</p>{% endif %}</div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

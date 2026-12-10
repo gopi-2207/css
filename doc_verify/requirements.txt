@@ -1,0 +1,3 @@
+Flask>=3.0
+# Optional: enables QR codes on the document page
+qrcode[pil]>=7.4

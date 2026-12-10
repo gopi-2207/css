@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h2>Ledger integrity</h2>
+  {% if ledger_ok %}<p><span class="badge valid">OK</span> The hash chain is intact — no records have been altered in the database.</p>
+  {% else %}<p><span class="badge revoked">BROKEN</span> Tampering detected at record <code>{{ broken }}</code>.</p>{% endif %}
+</div>
+<div class="card">
+  <h2>Issuers</h2>
+  <table>
+    <tr><th>Username</th><th>Organization</th><th>Registered</th><th>Status</th><th></th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.username }}</td><td>{{ u.organization }}</td><td>{{ u.created_at }}</td>
+      <td>{{ 'Approved' if u.approved else 'Pending' }}</td>
+      <td><form class="inline" method="post" action="{{ url_for('approve', uid=u.id) }}">
+        <input type="hidden" name="action" value="{{ 'revoke' if u.approved else 'approve' }}">
+        <button class="{{ 'danger' if u.approved else 'ok' }}" style="margin:0;padding:.3rem .7rem">
+          {{ 'Suspend' if u.approved else 'Approve' }}</button></form></td></tr>
+    {% else %}<tr><td colspan="5" class="muted">No issuers yet.</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Recent verification attempts</h2>
+  <table>
+    <tr><th>Time</th><th>ID</th><th>Method</th><th>Result</th><th>IP</th></tr>
+    {% for l in logs %}
+    <tr><td>{{ l.checked_at }}</td><td><code>{{ l.verify_id or '-' }}</code></td><td>{{ l.method }}</td>
+      <td><span class="badge {{ l.result }}">{{ l.result }}</span></td><td>{{ l.ip }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">None yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}
